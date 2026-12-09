@@ -300,6 +300,45 @@
             line-height: 1.6;
         }
 
+        /* ===== ÁREA ESPECIAL (Destaque) ===== */
+        .special-section {
+            margin-bottom: 50px;
+            padding: 35px 20px 30px;
+            border-radius: 40px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.10), rgba(255, 165, 0, 0.06));
+            border: 2px dashed rgba(255, 215, 0, 0.65);
+            box-shadow: inset 0 0 40px rgba(255, 215, 0, 0.12);
+            position: relative;
+            animation: fadeInUp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .special-section::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 40px;
+            right: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #FFD700, #FFA500, #FFD700, transparent);
+            border-radius: 3px;
+        }
+
+        .special-title {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #B8860B;
+            margin-bottom: 28px;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.45);
+        }
+
+        .special-section .grid-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
         /* Grid de projetos */
         .grid-links {
             display: grid;
@@ -374,32 +413,32 @@
             background: linear-gradient(90deg, #5D4037, #8D6E63);
         }
 
-        /* Novo card normal para 00Brother (site da empresa) */
+        /* Card normal para 00Brother (mantido como fallback) */
         .project-card.empresa::before {
             background: linear-gradient(90deg, #1565C0, #42A5F5);
         }
 
-        /* NOVO: gradiente para o card Teclas */
+        /* Gradiente para o card Teclas */
         .project-card.teclas::before {
             background: linear-gradient(90deg, #7B1FA2, #E040FB, #536DFE);
         }
 
-        /* NOVO: gradiente para o card Campo Frei */
+        /* Gradiente para o card Campo Frei */
         .project-card.campo-frei::before {
             background: linear-gradient(90deg, #2E7D32, #9CCC65);
         }
 
-        /* NOVO: gradiente para o card Gabriel 123 */
+        /* Gradiente para o card Gabriel 123 */
         .project-card.gabriel-123::before {
             background: linear-gradient(90deg, #00C6FF, #0072FF);
         }
 
-        /* NOVO: gradiente para o card Feira Cash */
+        /* Gradiente para o card Feira Cash */
         .project-card.feira-cash::before {
             background: linear-gradient(90deg, #00C853, #FFD600, #FF6D00);
         }
 
-        /* --- CARD ESPECIAL (Brother Fechado) --- */
+        /* --- CARD ESPECIAL (dourado) --- */
         .project-card.especial::before {
             background: linear-gradient(90deg, #FFD700, #FFA500, #FF8C00);
             height: 8px;
@@ -567,6 +606,13 @@
             .service-logo img {
                 height: 55px;
             }
+            .special-section {
+                padding: 25px 15px 20px;
+                border-radius: 30px;
+            }
+            .special-title {
+                font-size: 1.2rem;
+            }
         }
     </style>
 </head>
@@ -605,6 +651,25 @@
                 <h1>🧪 Meus Projetos</h1>
                 <p>Aplicações web desenvolvidas com Google AI Studio, hospedadas na nuvem.</p>
             </div>
+
+            <!-- ========== ÁREA ESPECIAL: 00Brother em destaque ========== -->
+            <div class="special-section">
+                <h2 class="special-title">⭐ Área Especial ⭐</h2>
+                <div class="grid-links">
+                    <div class="project-card especial empresa"
+                         data-url="https://00brotherofc-git-main-00-brother.vercel.app/boas-vindas.html"
+                         data-externo="_blank">
+                        <div class="card-icon">🏢</div>
+                        <h3>⭐ 00Brother</h3>
+                        <p>Site oficial da empresa 00Brother. Conheça a marca e seus projetos.</p>
+                        <div class="card-footer">
+                            <span>#empresa #site</span>
+                            <span class="tag-especial">🌟 DESTAQUE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- ========== FIM DA ÁREA ESPECIAL ========== -->
 
             <!-- Grid com os cards -->
             <div class="grid-links">
@@ -729,7 +794,7 @@
                     </div>
                 </div>
 
-                <!-- ========== NOVO CARD: Campo Frei ========== -->
+                <!-- Campo Frei -->
                 <div class="project-card campo-frei" data-url="https://fracheta.github.io/-Campo-Frei-/index.html" data-externo="_blank">
                     <div class="card-icon">🌾</div>
                     <h3>Campo Frei</h3>
@@ -739,21 +804,8 @@
                         <span class="tag">GitHub Pages</span>
                     </div>
                 </div>
-                <!-- ========== FIM DO CARD CAMPO FREI ========== -->
 
-                <!-- ========== NOVO CARD: 00Brother (site da empresa) ========== -->
-                <div class="project-card empresa" data-url="https://00brotherofc-5j35.vercel.app/" data-externo="_blank">
-                    <div class="card-icon">🏢</div>
-                    <h3>00Brother</h3>
-                    <p>Site oficial da empresa 00Brother. Conheça a marca e seus projetos.</p>
-                    <div class="card-footer">
-                        <span>#empresa #site</span>
-                        <span class="tag">Vercel</span>
-                    </div>
-                </div>
-                <!-- ========== FIM DO CARD 00Brother ========== -->
-
-                <!-- ========== NOVO CARD: Teclas (link fornecido) ========== -->
+                <!-- Teclas -->
                 <div class="project-card teclas" data-url="https://teclas-eight.vercel.app/" data-externo="_blank">
                     <div class="card-icon">🎹</div>
                     <h3>Teclas</h3>
@@ -763,9 +815,8 @@
                         <span class="tag">Vercel</span>
                     </div>
                 </div>
-                <!-- ========== FIM DO CARD TECLAS ========== -->
 
-                <!-- ========== NOVO CARD: Gabriel 123 ========== -->
+                <!-- Gabriel 123 -->
                 <div class="project-card gabriel-123" data-url="https://gabriel-123.vercel.app/" data-externo="_blank">
                     <div class="card-icon">🚀</div>
                     <h3>Gabriel 123</h3>
@@ -775,9 +826,8 @@
                         <span class="tag">Vercel</span>
                     </div>
                 </div>
-                <!-- ========== FIM DO CARD GABRIEL 123 ========== -->
 
-                <!-- ========== NOVO CARD: Feira Cash ========== -->
+                <!-- Feira Cash -->
                 <div class="project-card feira-cash" data-url="https://feira-cash.vercel.app/" data-externo="_blank">
                     <div class="card-icon">🛒</div>
                     <h3>Feira Cash</h3>
@@ -787,7 +837,6 @@
                         <span class="tag">Vercel</span>
                     </div>
                 </div>
-                <!-- ========== FIM DO CARD FEIRA CASH ========== -->
             </div>
 
             <div class="footer-note">
